@@ -1,0 +1,76 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лабораторная 11 · Анализ и методика</title><style>
+:root{--ink:#142e28;--mint:#146451;--bg:#f5f6f2;--paper:#fff;--muted:#526961;--line:#dbe4dc;--soft:#e8f5ee;--ochre:#f8f0df;--red:#9a4f35}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.67 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;margin:0}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}header{background:#0e3e34;color:#f1fbf6;padding:26px max(18px,calc((100vw - 1100px)/2));}header .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.78}header h1{color:#f3fbf6;font-size:27px;line-height:1.19;margin:8px 0 7px}header p{margin:0;max-width:800px;opacity:.86}nav{max-width:1100px;margin:auto;padding:13px 19px;color:var(--muted);font-size:14px}nav a{margin-right:20px}main{max-width:1020px;margin:18px auto 68px;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 28px #16362b0e;padding:clamp(24px,5vw,62px)}h1,h2,h3{color:#153b35;line-height:1.24}h1{font-size:36px;letter-spacing:-.045em;margin-top:.1em}h2{font-size:24px;margin-top:1.7em;padding-top:.18em;border-bottom:1px solid var(--line);padding-bottom:9px}h3{font-size:19px;margin-top:1.2em}p{max-width:860px;margin:1em 0}li{margin:.35em 0}strong{color:#0d6257}blockquote{background:var(--soft);border-left:4px solid var(--mint);margin:21px 0;padding:8px 20px;border-radius:0 8px 8px 0}blockquote p{margin:10px 0}table{border-collapse:collapse;width:100%;font-size:14px;margin:22px 0;border:1px solid var(--line)}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e8f2ed;color:#214a3f}tr:nth-child(even) td{background:#fafbf9}code{font:0.91em 'DejaVu Sans Mono',monospace;background:#eef2ef;padding:2px 5px;border-radius:4px}pre{background:#112d2b;color:#d9eee7;padding:18px;overflow:auto;border-radius:8px}pre code{color:inherit;background:none;padding:0}aside{color:var(--muted);font-size:13px} .footer{margin-top:42px;border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tile{display:block;background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--ink)}.tile b{display:block;margin-bottom:7px;font-size:18px}.pill{display:inline-block;background:#e5f3ed;color:#0e6857;border-radius:60px;padding:3px 11px;font-size:12px;font-weight:700}.callout{background:var(--ochre);border-radius:9px;padding:15px 20px;margin:22px 0}.small{font-size:13px;color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}button,select{font:inherit;padding:10px 14px;border:1px solid #c5dcd1;border-radius:8px;background:white;color:var(--ink)}button{cursor:pointer}button:focus-visible{outline:3px solid #e4ad45}button.primary{background:var(--mint);color:white;border-color:var(--mint)}button:disabled{opacity:.5;cursor:default}.correct{background:#e3f4e9;padding:15px 18px;border-radius:10px;border:1px solid #7eae90}.wrong{background:#fff0e7;padding:15px 18px;border-radius:10px;border:1px solid #d0a28b}.exercisecard{padding:24px;border:1px solid var(--line);border-radius:13px;background:#fff}.exercisecard h2{border:0;padding:0;margin-top:10px}.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.buttons button{text-align:left;line-height:1.3;min-height:64px}.meter{height:8px;background:#dae7df;border-radius:99px;overflow:hidden}.meter span{display:block;height:100%;background:var(--mint);transition:width .2s}.status{min-height:64px}.inputrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.inputrow label{font-size:13px;color:var(--muted)}.inputrow input{width:150px}.example{font-size:14px;background:#eff7f3;padding:14px;border-radius:10px}.icon{font-size:24px}@media(max-width:650px){main{border-radius:0;margin:0;padding:19px}header{padding:24px 18px}header h1{font-size:23px}.grid,.buttons{grid-template-columns:1fr}table{display:block;overflow:auto}}@media print{body{background:white;font-size:13px}main{box-shadow:none;border:0;padding:2mm;margin:0}header{background:white;color:#103e37;padding:0}header h1{color:#103e37}nav,.toolbar,button{display:none!important}h2{break-after:avoid}blockquote,table{break-inside:avoid}}
+
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.btn{display:inline-block;color:white;background:#146451;border:1px solid #146451;border-radius:10px;padding:10px 17px;font-weight:650;text-decoration:none}.btn.alt{background:#fff;color:#146451}.btn:hover{background:#0e3e34;color:white;text-decoration:none}.btn.alt:hover{background:#e8f5ee;color:#146451}img{max-width:100%;height:auto}
+</style></head><body><header><div class="kicker">Данные как основа ИИ · Тема 11</div><h1>Лабораторная 11 · Анализ и методика</h1><p>Один из трёх маршрутов · 10 баллов</p></header><nav><a href="../index.html">Все темы</a><a href="../read/11.html">Лонгрид</a><a href="../resources.html">Материалы</a></nav><main><h2>Задача</h2>
+<p>Служба эксплуатации кампуса получила аналитическое письмо с утверждением, что увеличение посещаемости улучшает качество воздуха. Нужно подготовить собственный проверяемый анализ и сделать методику, которую можно применить повторно.</p>
+<p><strong>Вход:</strong> <a href="../12_%D0%90%D0%93%D0%95%D0%9D%D0%A2_%D0%90%D0%9D%D0%90%D0%9B%D0%98%D0%A2%D0%98%D0%9A/campus-analyst.zip">проект аналитика кампуса</a>, <a href="../05_%D0%94%D0%90%D0%9D%D0%9D%D0%AB%D0%95_%D0%A1%D0%A2%D0%A3%D0%94%D0%95%D0%9D%D0%A2%D0%90%D0%9C/campus_relationships_07.csv">данные темы 7</a>, <a href="../05_%D0%94%D0%90%D0%9D%D0%9D%D0%AB%D0%95_%D0%A1%D0%A2%D0%A3%D0%94%D0%95%D0%9D%D0%A2%D0%90%D0%9C/%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%B0_11.csv">шаблон аудита</a>. Одна запись — одна сессия; CO₂ в ppm. Данные учебные. Не изменяйте исходники.</p>
+<h2>Обязательное ядро для всех маршрутов</h2>
+<ol>
+<li>Сформулируйте два вопроса: описательный и про связь. Укажите необходимые поля, единицу наблюдения, ограничения.</li>
+<li>Составьте собственный план без ИИ. Проверьте данные, получите n, среднее, медиану и общий коэффициент корреляции, затем коэффициенты внутри групп (через таблицу, CLI или ноутбук). Зафиксируйте способ расчёта и значения.</li>
+<li>Попросите доступный ИИ предложить план и интерпретацию. Если модель недоступна, используйте пять утверждений из интерактивного лонгрида; обозначьте, что это готовые примеры, а не живой диалог. Проверьте не менее пяти утверждений, разделяя число, контекст и интерпретацию.</li>
+<li>Создайте свой навык (Markdown): назначение, вход, операции, критерии качества, остановки, выход и проверочные случаи. Можно взять шаблон SKILL_TEMPLATE.md, но не сдавать неизменённый образец.</li>
+<li>Сравните один и тот же вопрос на полном файле и одном изменённом. Используйте одинаковый инструмент. Зафиксируйте, какие действия изменились или должны измениться после уточнения методики. Если применяли живую модель, сохраните фактические вызовы; если нет — покажите проверку процедуры на инструменте или симуляторе.</li>
+</ol>
+<h2>Выберите маршрут</h2>
+<table>
+<thead>
+<tr>
+  <th>Маршрут</th>
+  <th>Способ выполнения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A · Без программирования</td>
+  <td>Откройте CSV в электронной таблице (проверьте разделитель и числовые типы). Рассчитайте COUNT, AVERAGE и MEDIAN по co2_ppm; CORREL по people_count и co2_ppm. Для каждой группы скопируйте только её строки на отдельный лист, затем повторите CORREL и COUNT. Названия функций могут быть локализованы. Сверьте результат с инструментом, соберите методику в конструкторе лонгрида и дополните её. Для сравнения используйте доступный чат или готовые примеры; приложите доказательства.</td>
+</tr>
+<tr>
+  <td>B · Программный</td>
+  <td>Выполните CLI и <a href="../06_JUPYTER/11_%D0%90%D1%83%D0%B4%D0%B8%D1%82_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0.ipynb">ноутбук 11</a>. Проверьте результаты независимо, оформите SKILL.md и повторите процедуру в OpenCode, если доступен. Без модели — проверьте правила на локальных вызовах.</td>
+</tr>
+<tr>
+  <td>C · Исследовательский</td>
+  <td>Сравните несколько обоснованных вариантов интерпретации по группам, обоснуйте условия применимости метода, предложите недостающие измерения. Проведите повторные проверки и опишите устойчивость вывода.</td>
+</tr>
+</tbody>
+</table>
+<p>Для всех маршрутов максимальный балл одинаков. Дополнительное углубление: проверьте ещё один набор данных и уточните правило для неоднозначного случая; не требуется писать собственный агентный цикл.</p>
+<h2>Что сдавать</h2>
+<p>Один отчёт (HTML, PDF или Markdown), файл навыка и заполненный журнал аудита. В отчёте: вопросы, исходный файл, операции и доказательства, сравнение до/после, ограничения и способ работы с ИИ (живой или альтернативный). Не прикладывайте ключи и секреты.</p>
+<h2>Оценивание (10 баллов)</h2>
+<table>
+<thead>
+<tr>
+  <th>Критерий</th>
+  <th style="text-align:right">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Корректная постановка и план</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>Проверяемые вычисления и n</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>Аудит пяти утверждений с обоснованием</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>Методика навыка, в том числе условия остановки</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>Сравнение на втором файле и ограничения</td>
+  <td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Вопросы для защиты</h2>
+<p>Чем отличается предложенная формула от выполненного расчёта? Какой факт из ответа нельзя проверить по этим данным? Что изменилось в вашей методике после проверки второго файла?</p>
+<div class="footer">Данные как основа ИИ · Тема 11</div></main></body></html>

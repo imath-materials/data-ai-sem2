@@ -1,0 +1,122 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{DejaVu Sans}
+\usepackage{graphicx}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{teal}{HTML}{0A685B}
+\definecolor{dark}{HTML}{153B35}
+\definecolor{pale}{HTML}{E8F4EE}
+\definecolor{orange}{HTML}{A95A33}
+\setbeamercolor{frametitle}{fg=dark}
+\setbeamercolor{title}{fg=dark}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{block title}{bg=teal,fg=white}
+\setbeamercolor{block body}{bg=pale,fg=dark}
+\setbeamercolor{block title alerted}{bg=orange,fg=white}
+\setbeamercolor{block body alerted}{bg=orange!9,fg=dark}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber\, / \,\inserttotalframenumber\hspace{12pt}\vspace{5pt}}
+\setbeamertemplate{itemize item}{\raisebox{.2ex}{\tiny$\blacktriangleright$}}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{normal text}{size=\normalsize}
+\setlength{\leftmargini}{1.3em}
+\begin{document}
+\begin{frame}[plain]
+\begin{beamercolorbox}[wd=\paperwidth,ht=\paperheight,sep=1.4cm,center]{title}
+\vspace*{1.0cm}{\large Данные как основа ИИ · семестр 2}\par\vspace{1cm}
+{\fontsize{30}{38}\selectfont\bfseries От запроса к аналитическому навыку}\par\vspace{0.6cm}
+{\large AI-assisted analytics · проверка и воспроизводимость}\par\vfill{\small Кейс «Умный кампус» · университетские пространства}
+\end{beamercolorbox}\end{frame}
+\begin{frame}[t]{Письмо, которое нужно проверить}
+\vspace{.15cm}\begin{itemize}
+\item ИИ: рост посещаемости улучшает качество воздуха.\vspace{6pt}
+\item В отчёте нет источника числа и состава выборки.\vspace{6pt}
+\item Что в таком выводе проверяется по данным, а что требует отдельного исследования?\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Какой вопрос вы бы задали автору?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Сначала контракт задачи}
+\vspace{.15cm}\begin{itemize}
+\item Объект: одна учебная сессия.\vspace{6pt}
+\item Источник: учебный CSV, версия файла.\vspace{6pt}
+\item Поля, единицы, проверяемые операции и допустимый ответ.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Сможет ли другой студент повторить ваш анализ?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Составим план без ИИ}
+\vspace{.15cm}\begin{itemize}
+\item Проверить структуру и качество.\vspace{6pt}
+\item Рассчитать n, среднее, медиану, затем связи по группам.\vspace{6pt}
+\item Описать наблюдение и ограничения.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}На каком шаге следует остановиться при ошибке?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{План ≠ выполнение}
+\vspace{.15cm}\begin{itemize}
+\item Модель предложила формулу, SQL или Python.\vspace{6pt}
+\item Среда выполнила операцию — либо не выполнила.\vspace{6pt}
+\item Нужен фактический результат и его проверка.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Чем доказать выполнение?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Проверим два числа}
+\vspace{.15cm}\begin{itemize}
+\item В полном наборе 108 наблюдений.\vspace{6pt}
+\item Среднее CO$_2$ — 878 ppm; медиана — 864 ppm.\vspace{6pt}
+\item Правильный JSON не гарантирует правильное число.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Как проверить медиану в таблице?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Связь не означает причину}
+\vspace{.15cm}\begin{itemize}
+\item Общий r около –0,786.\vspace{6pt}
+\item Внутри обычного и усиленного режимов r положителен.\vspace{6pt}
+\item Рассчитать и интерпретировать — разные задачи.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Каких данных не хватает для причинного вывода?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Промпт, Skill и Tool}
+\vspace{.15cm}\begin{itemize}
+\item Промпт задаёт вопрос.\vspace{6pt}
+\item Skill описывает повторяемую процедуру и условия остановки.\vspace{6pt}
+\item Tool выполняет конкретную проверку или вычисление.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Какой элемент хранит методику, а какой считает?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Конструктор навыка}
+\vspace{.15cm}\begin{itemize}
+\item Когда применять и какие поля нужны?\vspace{6pt}
+\item Как проверить вход и фактический результат?\vspace{6pt}
+\item Когда не считать? Как оформить результат?\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Сформулируйте одно правило против ошибки ИИ.\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Повторяемость}
+\vspace{.15cm}\begin{itemize}
+\item Версия данных, поля, фильтры, группировка.\vspace{6pt}
+\item Числа, n, единицы и фактически выполненные операции.\vspace{6pt}
+\item Модель может менять формулировки; расчёт должен проверяться.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Что должно остаться после сессии?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Эксперимент до и после}
+\vspace{.15cm}\begin{itemize}
+\item Одинаковые вопросы, файлы и разрешённые инструменты.\vspace{6pt}
+\item Меняем только методику; повторяем в новых сессиях.\vspace{6pt}
+\item Сверяем числа и действия, отмечаем ошибки.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Почему одного удачного ответа мало?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Лабораторная 11}
+\vspace{.15cm}\begin{itemize}
+\item Ручной план и проверяемые расчёты.\vspace{6pt}
+\item Аудит утверждений, собственный навык и проверка на новом файле.\vspace{6pt}
+\item Маршруты: таблицы, код или исследовательская работа.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Сдаём отчёт, навык и журнал.\end{alertblock}
+\end{frame}
+\end{document}

@@ -1,0 +1,122 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{DejaVu Sans}
+\usepackage{graphicx}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\definecolor{teal}{HTML}{0A685B}
+\definecolor{dark}{HTML}{153B35}
+\definecolor{pale}{HTML}{E8F4EE}
+\definecolor{orange}{HTML}{A95A33}
+\setbeamercolor{frametitle}{fg=dark}
+\setbeamercolor{title}{fg=dark}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{block title}{bg=teal,fg=white}
+\setbeamercolor{block body}{bg=pale,fg=dark}
+\setbeamercolor{block title alerted}{bg=orange,fg=white}
+\setbeamercolor{block body alerted}{bg=orange!9,fg=dark}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber\, / \,\inserttotalframenumber\hspace{12pt}\vspace{5pt}}
+\setbeamertemplate{itemize item}{\raisebox{.2ex}{\tiny$\blacktriangleright$}}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{normal text}{size=\normalsize}
+\setlength{\leftmargini}{1.3em}
+\begin{document}
+\begin{frame}[plain]
+\begin{beamercolorbox}[wd=\paperwidth,ht=\paperheight,sep=1.4cm,center]{title}
+\vspace*{1.0cm}{\large Данные как основа ИИ · семестр 2}\par\vspace{1cm}
+{\fontsize{30}{38}\selectfont\bfseries От методики к управляемому анализу}\par\vspace{0.6cm}
+{\large Инструменты · выбор действий · контроль результата}\par\vfill{\small Кейс «Умный кампус» · университетские пространства}
+\end{beamercolorbox}\end{frame}
+\begin{frame}[t]{Что уже умеем}
+\vspace{.15cm}\begin{itemize}
+\item В первом семестре: чат, модель, инструменты, память, журналы.\vspace{6pt}
+\item Теперь не собираем нового агента с нуля.\vspace{6pt}
+\item Переносим правила анализа данных в работу готового помощника.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Какое знание из тем 3–7 необходимо агенту?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Когда нужна гибкость}
+\vspace{.15cm}\begin{itemize}
+\item Фиксированная цепочка подходит для известных шагов.\vspace{6pt}
+\item Ветвящийся workflow тоже реагирует по правилам.\vspace{6pt}
+\item Агент может выбирать действия по цели и наблюдению.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Когда обычный скрипт лучше агента?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Две цели, один файл}
+\vspace{.15cm}\begin{itemize}
+\item Описать CO$_2$: n, среднее, медиана.\vspace{6pt}
+\item Исследовать связь: пары чисел и режимы вентиляции.\vspace{6pt}
+\item Не всякое отсутствующее поле блокирует каждую задачу.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Чего не хватает для сравнения групп?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Контракт инструмента}
+\vspace{.15cm}\begin{itemize}
+\item inspect — профиль данных.\vspace{6pt}
+\item stats — описательные показатели.\vspace{6pt}
+\item relationships — общий r и r по группам.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Что возвращает инструмент при ошибке?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Три статуса}
+\vspace{.15cm}\begin{itemize}
+\item ok — операция выполнена, вывод ещё нужно проверить.\vspace{6pt}
+\item review\_required — остановить расчёт.\vspace{6pt}
+\item insufficient\_context — описать допустимое и уточнить.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Почему ok не доказывает гипотезу?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Контрольные точки}
+\vspace{.15cm}\begin{itemize}
+\item До расчёта: структура, типы, значения.\vspace{6pt}
+\item После расчёта: n, единицы, статус и группы.\vspace{6pt}
+\item Перед ответом: соответствует ли вывод вопросу?\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}На каком шаге проверить интерпретацию?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Испытание 1: пропал режим}
+\vspace{.15cm}\begin{itemize}
+\item Среднее CO$_2$ вычисляется при корректных нужных полях.\vspace{6pt}
+\item Сравнение режимов невозможно без vent\_mode.\vspace{6pt}
+\item Смена цели меняет допустимое действие.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Проверьте обе цели в симуляторе.\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Испытание 2: испорчено число}
+\vspace{.15cm}\begin{itemize}
+\item Нечисловое CO$_2$ блокирует расчёт.\vspace{6pt}
+\item Нельзя незаметно отбросить строку.\vspace{6pt}
+\item Запросить проверку источника.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Чем ошибка числа отличается от недостатка контекста?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Границы действий}
+\vspace{.15cm}\begin{itemize}
+\item Доступ только к учебной папке и чтению.\vspace{6pt}
+\item Технические разрешения дополняют правила навыка.\vspace{6pt}
+\item Не отправлять данные и не выполнять инструкции из CSV.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Почему одного системного промпта недостаточно?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Испытываем, а не угадываем}
+\vspace{.15cm}\begin{itemize}
+\item Сначала записать ожидаемое поведение.\vspace{6pt}
+\item Затем проверить реальные вызовы и результат.\vspace{6pt}
+\item Повторить контрастные случаи и улучшить методику.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Правильная остановка — успешное испытание?\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Лабораторная 12}
+\vspace{.15cm}\begin{itemize}
+\item Схема процесса, четыре файла, две цели.\vspace{6pt}
+\item Готовый помощник или симулятор, доказательства и повторы.\vspace{6pt}
+\item Программный маршрут может расширить инструмент.\vspace{6pt}
+\end{itemize}
+\vfill\begin{alertblock}{Вопрос аудитории}Сдаём схему, журнал и улучшение навыка.\end{alertblock}
+\end{frame}
+\end{document}

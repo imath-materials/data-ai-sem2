@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лабораторная 12 · Испытания аналитика</title><style>
+:root{--ink:#142e28;--mint:#146451;--bg:#f5f6f2;--paper:#fff;--muted:#526961;--line:#dbe4dc;--soft:#e8f5ee;--ochre:#f8f0df;--red:#9a4f35}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.67 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;margin:0}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}header{background:#0e3e34;color:#f1fbf6;padding:26px max(18px,calc((100vw - 1100px)/2));}header .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.78}header h1{color:#f3fbf6;font-size:27px;line-height:1.19;margin:8px 0 7px}header p{margin:0;max-width:800px;opacity:.86}nav{max-width:1100px;margin:auto;padding:13px 19px;color:var(--muted);font-size:14px}nav a{margin-right:20px}main{max-width:1020px;margin:18px auto 68px;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 28px #16362b0e;padding:clamp(24px,5vw,62px)}h1,h2,h3{color:#153b35;line-height:1.24}h1{font-size:36px;letter-spacing:-.045em;margin-top:.1em}h2{font-size:24px;margin-top:1.7em;padding-top:.18em;border-bottom:1px solid var(--line);padding-bottom:9px}h3{font-size:19px;margin-top:1.2em}p{max-width:860px;margin:1em 0}li{margin:.35em 0}strong{color:#0d6257}blockquote{background:var(--soft);border-left:4px solid var(--mint);margin:21px 0;padding:8px 20px;border-radius:0 8px 8px 0}blockquote p{margin:10px 0}table{border-collapse:collapse;width:100%;font-size:14px;margin:22px 0;border:1px solid var(--line)}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e8f2ed;color:#214a3f}tr:nth-child(even) td{background:#fafbf9}code{font:0.91em 'DejaVu Sans Mono',monospace;background:#eef2ef;padding:2px 5px;border-radius:4px}pre{background:#112d2b;color:#d9eee7;padding:18px;overflow:auto;border-radius:8px}pre code{color:inherit;background:none;padding:0}aside{color:var(--muted);font-size:13px} .footer{margin-top:42px;border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tile{display:block;background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--ink)}.tile b{display:block;margin-bottom:7px;font-size:18px}.pill{display:inline-block;background:#e5f3ed;color:#0e6857;border-radius:60px;padding:3px 11px;font-size:12px;font-weight:700}.callout{background:var(--ochre);border-radius:9px;padding:15px 20px;margin:22px 0}.small{font-size:13px;color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}button,select{font:inherit;padding:10px 14px;border:1px solid #c5dcd1;border-radius:8px;background:white;color:var(--ink)}button{cursor:pointer}button:focus-visible{outline:3px solid #e4ad45}button.primary{background:var(--mint);color:white;border-color:var(--mint)}button:disabled{opacity:.5;cursor:default}.correct{background:#e3f4e9;padding:15px 18px;border-radius:10px;border:1px solid #7eae90}.wrong{background:#fff0e7;padding:15px 18px;border-radius:10px;border:1px solid #d0a28b}.exercisecard{padding:24px;border:1px solid var(--line);border-radius:13px;background:#fff}.exercisecard h2{border:0;padding:0;margin-top:10px}.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.buttons button{text-align:left;line-height:1.3;min-height:64px}.meter{height:8px;background:#dae7df;border-radius:99px;overflow:hidden}.meter span{display:block;height:100%;background:var(--mint);transition:width .2s}.status{min-height:64px}.inputrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.inputrow label{font-size:13px;color:var(--muted)}.inputrow input{width:150px}.example{font-size:14px;background:#eff7f3;padding:14px;border-radius:10px}.icon{font-size:24px}@media(max-width:650px){main{border-radius:0;margin:0;padding:19px}header{padding:24px 18px}header h1{font-size:23px}.grid,.buttons{grid-template-columns:1fr}table{display:block;overflow:auto}}@media print{body{background:white;font-size:13px}main{box-shadow:none;border:0;padding:2mm;margin:0}header{background:white;color:#103e37;padding:0}header h1{color:#103e37}nav,.toolbar,button{display:none!important}h2{break-after:avoid}blockquote,table{break-inside:avoid}}
+
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.btn{display:inline-block;color:white;background:#146451;border:1px solid #146451;border-radius:10px;padding:10px 17px;font-weight:650;text-decoration:none}.btn.alt{background:#fff;color:#146451}.btn:hover{background:#0e3e34;color:white;text-decoration:none}.btn.alt:hover{background:#e8f5ee;color:#146451}img{max-width:100%;height:auto}
+</style></head><body><header><div class="kicker">Данные как основа ИИ · Тема 12</div><h1>Лабораторная 12 · Испытания аналитика</h1><p>Один из трёх маршрутов · 10 баллов</p></header><nav><a href="../index.html">Все темы</a><a href="../read/12.html">Лонгрид</a><a href="../resources.html">Материалы</a></nav><main><h2>Задача</h2>
+<p>Настройте или исследуйте готового аналитического помощника, который принимает вопрос, проверяет данные, выбирает операцию и формирует обоснованный ответ. Не нужно разрабатывать агентную архитектуру с нуля.</p>
+<p><strong>Вход:</strong> <a href="../12_%D0%90%D0%93%D0%95%D0%9D%D0%A2_%D0%90%D0%9D%D0%90%D0%9B%D0%98%D0%A2%D0%98%D0%9A/campus-analyst.zip">проект аналитика</a>, собственный навык из ЛР 11, <a href="../05_%D0%94%D0%90%D0%9D%D0%9D%D0%AB%D0%95_%D0%A1%D0%A2%D0%A3%D0%94%D0%95%D0%9D%D0%A2%D0%90%D0%9C/%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD_%D0%B8%D1%81%D0%BF%D1%8B%D1%82%D0%B0%D0%BD%D0%B8%D0%B9_12.csv">шаблон испытаний</a>.</p>
+<h2>1. Опишите процесс без ИИ</h2>
+<p>Нарисуйте схему: вопрос → проверка входа → выбор операции → проверка результата → ответ / уточнение / остановка. Подпишите, какие инструменты допустимы и что происходит при каждом статусе. Добавьте ограничения: не изменять исходник, не обращаться к внешним источникам без разрешения, не выводить причинность из корреляции.</p>
+<h2>2. Проведите испытания</h2>
+<p>До запуска запишите ожидаемое поведение. Используйте два вопроса: «Опишите уровень CO₂» и «Исследуйте связь посещаемости с CO₂ с учётом режима вентиляции».</p>
+<table>
+<thead>
+<tr>
+  <th>Файл</th>
+  <th>Проверочная ситуация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>campus.csv</td>
+  <td>Полные данные</td>
+</tr>
+<tr>
+  <td>missing_group.csv</td>
+  <td>Отсутствует поле режима</td>
+</tr>
+<tr>
+  <td>bad_value.csv</td>
+  <td>Встречается нечисловое значение</td>
+</tr>
+<tr>
+  <td>single_group.csv</td>
+  <td>Представлена только одна группа</td>
+</tr>
+</tbody>
+</table>
+<p>Для вопроса о связи проверьте все четыре файла; для описательного вопроса — полный файл и файл без режима. Сохраните фактически выполненные операции, результаты и объяснение. Сравните фиксированный процесс и процесс, который учитывает наблюдения. При наличии живой модели сравните настройки до и после подключения навыка при неизменных разрешениях и инструменте; повторите не менее двух контрастных случаев в новой сессии. Без модели выполните тот же эксперимент в симуляторе, затем подтвердите минимум два результата независимым расчётом или сверкой с JSON. Не выдавайте симуляцию за реальный запуск LLM.</p>
+<h2>3. Выберите маршрут</h2>
+<p><strong>A · Без программирования.</strong> Используйте <a href="../read/12.html#experiment">симулятор</a> и знакомый n8n по <a href="../12_%D0%90%D0%93%D0%95%D0%9D%D0%A2_%D0%90%D0%9D%D0%90%D0%9B%D0%98%D0%A2%D0%98%D0%9A/index.html">инструкции</a>, если среда предоставлена. Настройте правила и проверьте поведение, а не синтаксис. Если доступ к модели отсутствует, используйте симулятор для всех испытаний и предложите корректировку собственной инструкции.</p>
+<p><strong>B · Программный.</strong> Используйте OpenCode в изолированном проекте, подключите разрешённую модель, навык и инструмент (см. README внутри архива). Запустите <code>python -m unittest discover -s tests -v</code>. Отдельно выполните <a href="../06_JUPYTER/12_%D0%98%D1%81%D0%BF%D1%8B%D1%82%D0%B0%D0%BD%D0%B8%D1%8F_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0.ipynb">ноутбук 12</a>, добавьте одну собственную проверку. Если модели нет, сравните результаты инструмента и симулятора.</p>
+<p><strong>C · Исследовательский.</strong> Опишите ожидания для каждого случая, проверьте фактические результаты, выделите типы ошибок (данные / расчёт / выбор операции / интерпретация), сформулируйте улучшение методики и повторите испытания. Для усиления рассмотрите отсутствие группы и отсутствие числовых значений как разные виды ограничений; оцените, какие дополнительные измерения нужны.</p>
+<p>Все маршруты допускают максимальный балл. По желанию программисты могут добавить собственную операцию в отдельной копии и проверить её тестами. Работа с внешним API, запись в БД и проектирование агентного цикла не являются обязательными.</p>
+<h2>4. Отчёт и оценивание</h2>
+<p>Сдайте схему процесса, журнал испытаний, навык (если доработан) и заключение о его применимости. Приложите реальные результаты вычислений или логи симулятора с указанием режима работы. Оценивать красоту диалога или стоимость модели не требуется.</p>
+<table>
+<thead>
+<tr>
+  <th>Критерий</th>
+  <th style="text-align:right">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Схема, допустимые инструменты и контрольные точки</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>Испытания четырёх наборов и двух целей</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>Проверяемые действия и расчёты</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>Сравнение подходов, повторные проверки</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>Ошибки, ограничения, обоснованная корректировка</td>
+  <td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Вопросы для защиты</h2>
+<p>Почему один файл может быть пригоден для описательной статистики, но недостаточен для сравнения режимов? Почему ok не является доказательством гипотезы? Как отличить инструкции навыка от технических разрешений? Когда вместо агента достаточно фиксированного процесса?</p>
+<div class="footer">Данные как основа ИИ · Тема 12</div></main></body></html>
