@@ -55,6 +55,49 @@
 \end{itemize}
 \vfill\begin{alertblock}{Вопрос аудитории}На каком шаге следует остановиться при ошибке?\end{alertblock}
 \end{frame}
+\begin{frame}[t]{Где ИИ работает с таблицей}
+\vspace{.15cm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Z.ai · Data Insight}
+Загрузить CSV, исследовать данные, построить график. Сверить группы и оси.
+\end{block}
+\begin{block}{ChatGPT · Gemini}
+Вопросы к файлу, расчёты и графики в доступных режимах.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{GigaChat · другие чаты}
+План, формулы, код; при отсутствии исполнения считаем внешним инструментом.
+\end{block}
+\begin{alertblock}{До начала работы}
+Один доступный сервис. Только учебные данные.
+\end{alertblock}
+\end{columns}
+\end{frame}
+\begin{frame}[t]{Один CSV, два запроса}
+\vspace{.15cm}
+\begin{block}{Первый диалог}
+Как количество людей связано с CO$_2$? Покажи график и вывод.
+\end{block}
+\begin{block}{Второй диалог}
+Проверь поля и значения; рассчитай $n$, среднее, медиану и $r$ в целом и по режимам; покажи расчёт, не делай причинный вывод.
+\end{block}
+\vfill\begin{alertblock}{Условия опыта}Одинаковый файл, одна среда, новые диалоги. Сравнить результаты, а не красоту текста.\end{alertblock}
+\end{frame}
+\begin{frame}[t]{Принимаем аналитический отчёт}
+\vspace{.15cm}
+\begin{columns}[T,onlytextwidth]
+\column{.52\textwidth}
+\begin{block}{Учебный фрагмент отчёта}
+$n=108$; среднее 864 ppm; медиана 878 ppm; общий $r=-0{,}786$. Сведений о режимах нет.
+\end{block}
+\column{.44\textwidth}
+\begin{block}{Что проверить}
+Числа, состав выборки, исполнение, график, вывод.
+\end{block}
+\end{columns}
+\vfill\begin{alertblock}{В аудитории}Откройте форму сверки в лонгриде 11. Из обнаруженных ошибок сформулируйте правила для навыка.\end{alertblock}
+\end{frame}
 \begin{frame}[t]{План ≠ выполнение}
 \vspace{.15cm}\begin{itemize}
 \item Модель предложила формулу, SQL или Python.\vspace{6pt}
